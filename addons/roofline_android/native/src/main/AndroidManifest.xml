@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="com.android.vending.BILLING" />
+
+    <application>
+        <meta-data android:name="org.godotengine.plugin.v2.RooflineAndroid"
+            android:value="com.rooflinerelay.android.RooflineAndroid" />
+    </application>
+</manifest>

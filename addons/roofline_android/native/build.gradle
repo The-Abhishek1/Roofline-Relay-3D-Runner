@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.library' version '8.13.2'
+}
+
+android {
+    namespace 'com.rooflinerelay.android'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 24
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    def godotAar = providers.gradleProperty('godotAar')
+    if (godotAar.isPresent()) {
+        compileOnly files(godotAar.get())
+    } else {
+        compileOnly 'org.godotengine:godot:4.7.2.stable'
+    }
+    compileOnly('com.google.android.gms:play-services-ads-api:25.5.0') { transitive = false }
+    compileOnly('com.google.android.ump:user-messaging-platform:4.0.0') { transitive = false }
+    compileOnly('com.android.billingclient:billing:9.1.0') { transitive = false }
+}

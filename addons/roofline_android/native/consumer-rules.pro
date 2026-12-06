@@ -1,0 +1,2 @@
+-keep class com.rooflinerelay.android.RooflineAndroid { *; }
+-keepattributes RuntimeVisibleAnnotations
